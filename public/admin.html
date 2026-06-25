@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#050505">
+    <title>Birthday Check-in Admin</title>
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main id="loginView" class="login">
+      <form id="loginForm" class="login-panel stack">
+        <div>
+          <p class="gold">PRIVATE EVENT</p>
+          <h1>Admin Login</h1>
+          <p class="muted">Manage guests, invitations, and attendance.</p>
+        </div>
+        <input id="password" type="password" autocomplete="current-password" placeholder="Admin password" required>
+        <button type="submit">Login</button>
+        <p id="loginError" class="muted"></p>
+      </form>
+    </main>
+
+    <main id="adminView" class="app-shell hidden">
+      <header class="topbar">
+        <div>
+          <div class="brand"><span>Birthday</span> Check-in</div>
+          <div id="eventLine" class="muted"></div>
+        </div>
+        <div class="actions">
+          <a href="/scan"><button type="button" class="secondary">Open Scanner</button></a>
+          <button id="logoutBtn" type="button" class="secondary">Logout</button>
+        </div>
+      </header>
+
+      <section class="content stack">
+        <div class="grid stats">
+          <div class="stat"><strong id="totalGuests">0</strong><span>Total Guests</span></div>
+          <div class="stat"><strong id="checkedIn">0</strong><span>Checked In</span></div>
+          <div class="stat"><strong id="remaining">0</strong><span>Remaining</span></div>
+          <div class="stat"><strong id="attendance">0%</strong><span>Attendance</span></div>
+        </div>
+
+        <div class="admin-layout">
+          <aside class="stack">
+            <section class="panel">
+              <h2>Event</h2>
+              <form id="eventForm" class="stack">
+                <input id="eventName" placeholder="Event name" required>
+                <input id="eventDate" placeholder="Date">
+                <input id="eventVenue" placeholder="Venue">
+                <button type="submit">Save Event</button>
+              </form>
+            </section>
+
+            <section class="panel">
+              <h2>Add Guest</h2>
+              <form id="guestForm" class="stack">
+                <input id="fullName" placeholder="Full name" required>
+                <input id="phone" placeholder="Phone number">
+                <input id="invitationNumber" placeholder="Invitation number">
+                <button type="submit">Add Guest</button>
+              </form>
+            </section>
+
+            <section class="panel">
+              <h2>Import / Export</h2>
+              <form id="importForm" class="stack">
+                <input id="importFile" type="file" accept=".csv,.xlsx" required>
+                <button type="submit">Import Guests</button>
+              </form>
+              <div class="actions" style="margin-top:12px">
+                <a href="/api/admin/export.xlsx"><button type="button" class="secondary">Export Excel</button></a>
+                <a href="/api/admin/invitations.zip"><button type="button" class="secondary">Download ZIP</button></a>
+              </div>
+            </section>
+          </aside>
+
+          <section class="panel stack">
+            <div class="actions">
+              <input id="search" placeholder="Search guest name, ID, or status">
+              <button id="refreshBtn" type="button" class="secondary">Refresh</button>
+            </div>
+            <div>
+              <h2>Recent Check-ins</h2>
+              <div id="recentList" class="grid"></div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Guest ID</th>
+                    <th>Name</th>
+                    <th>Status</th>
+                    <th>Time Checked In</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="guestRows"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <script src="/admin.js"></script>
+  </body>
+</html>

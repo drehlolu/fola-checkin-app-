@@ -1,0 +1,17 @@
+{
+  "name": "Birthday Check-in",
+  "short_name": "Check-in",
+  "start_url": "/scan",
+  "display": "standalone",
+  "background_color": "#050505",
+  "theme_color": "#050505",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
